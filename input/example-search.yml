@@ -1,0 +1,11 @@
+name: Wikipedia search
+description: Sanity check that search works and lands on a relevant article
+tags: [smoke]
+base_url: https://en.wikipedia.org
+steps:
+  - Go to /wiki/Main_Page
+  - Fill "Search Wikipedia" with "Playwright (software)"
+  - Press Enter
+  - Expect URL to contain "Playwright"
+  - Expect to see "Playwright"
+  - Expect not to see "Wikipedia does not have an article with this exact name"

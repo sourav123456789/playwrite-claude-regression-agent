@@ -1,0 +1,14 @@
+node_modules/
+.playwright-mcp/
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+.env
+# Saved login sessions: real cookies for a real account. Never commit.
+.auth/
+output/*
+!output/.gitkeep
+!output/screenshots/
+output/screenshots/*
+!output/screenshots/.gitkeep

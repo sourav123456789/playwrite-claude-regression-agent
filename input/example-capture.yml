@@ -1,0 +1,10 @@
+name: Capture and reuse
+description: Capture a value off the page and assert it appears later
+tags: [smoke]
+base_url: https://en.wikipedia.org
+steps:
+  - Go to /wiki/Main_Page
+  - Fill "Search Wikipedia" with "Playwright (software)"
+  - Capture "Search Wikipedia" as searched_term
+  - Press Enter
+  - Expect to see "{{searched_term}}"

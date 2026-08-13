@@ -1,0 +1,20 @@
+# One flow definition, one run per case. This is how you cover a matrix of
+# inputs (countries, plans, roles, currencies) without copy-pasting flows.
+name: Search returns the right article
+description: The same journey run once per case
+tags: [smoke, data-driven]
+base_url: https://en.wikipedia.org
+cases:
+  - name: Playwright
+    vars:
+      term: Playwright (software)
+      expected: End-to-end testing
+  - name: Selenium
+    vars:
+      term: Selenium (software)
+      expected: Selenium
+steps:
+  - Go to /wiki/Main_Page
+  - Fill "Search Wikipedia" with "{{term}}"
+  - Press Enter
+  - Expect to see "{{expected}}"

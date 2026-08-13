@@ -1,0 +1,65 @@
+# Suite-wide configuration. Every value here can be overridden per flow or by a
+# CLI flag. Run `python -m agent.cli --help` for the flags.
+
+base_url: https://en.wikipedia.org
+
+browser:
+  browser: chrome          # chrome | firefox | webkit | msedge
+  headless: true           # --headed to watch a run
+  isolated: true           # in-memory profile; never reuse a profile from disk
+  viewport: 1280x720
+  ignore_https_errors: false
+  test_id_attribute: data-testid
+  timeout_action_ms: 10000
+  timeout_navigation_ms: 60000
+  # "none" stops the MCP server from writing an accessibility-snapshot .yml to
+  # output/screenshots/ after every action -- the deterministic executor
+  # never reads it. Only the LLM fallback needs full snapshots, and it still
+  # gets them (it calls browser_snapshot explicitly, unaffected by this).
+  snapshot_mode: none
+  # Pinned deliberately: `@latest` lets someone else's release change how your
+  # regression suite behaves overnight.
+  mcp_version: 0.0.79
+
+# Per-flow defaults.
+retries: 0                 # re-run a failing flow N times before believing it
+step_timeout: 45           # seconds for a single step
+flow_timeout: 900          # seconds for a whole flow
+workers: 1                 # parallel browsers
+
+# Steps the parser does not understand are handed to Claude. Every such step is
+# marked `llm` in the report because it is not guaranteed to be reproducible.
+# Set to false (or pass --no-llm-fallback) to require a fully deterministic run.
+llm_fallback: true
+model: claude-sonnet-4-5-20250929
+
+# Environment variables a flow may read as {{env.NAME}}. Anything not listed
+# here is unreadable -- a typo cannot silently type a host variable into a form.
+env: []
+
+# Same, but the values are scrubbed from every report, log line and LLM prompt.
+secrets: []
+# secrets:
+#   - TEST_PASSWORD
+
+# Named logged-in sessions. Established once, saved to .auth/<name>.json, and
+# reused by every flow that declares `auth: <name>`.
+# auth:
+#   standard_user:
+#     base_url: https://app.example.com
+#     steps:
+#       - Go to /login
+#       - Fill "Email" with "qa-bot@example.com"
+#       - Fill "Password" with "{{env.TEST_PASSWORD}}"
+#       - Click "Sign in"
+#       - Expect to see "Dashboard"
+
+# Per-environment overlays, selected with --env staging.
+environments:
+  staging:
+    base_url: https://en.wikipedia.org
+  ci:
+    base_url: https://en.wikipedia.org
+    browser:
+      headless: true
+      no_sandbox: true
