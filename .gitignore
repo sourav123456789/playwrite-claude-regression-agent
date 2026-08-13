@@ -4,7 +4,6 @@ node_modules/
 __pycache__/
 *.pyc
 .pytest_cache/
-.env
 # Saved login sessions: real cookies for a real account. Never commit.
 .auth/
 output/*
